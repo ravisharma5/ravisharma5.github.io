@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found</title>
+<script>
+(function () {
+  var NEW = "https://open-experiments.github.io/open-telco-harness/"; // fixed origin and path
+  var OLD = "/otel-telco-blueprints";
+  var MOVED = { "proposal/otel-telco-blueprints-proposal.pdf": "proposal/open-telco-harness-proposal.pdf" };
+  var p = location.pathname;
+  if (p !== OLD && p.indexOf(OLD + "/") !== 0) return; // not ours: plain 404
+  var rest = p.slice(OLD.length + 1);
+  if (!/^[A-Za-z0-9._~\/-]*$/.test(rest) || /(^|\/)\.\.?(\/|$)|\/\//.test(rest) || rest.charAt(0) === "/") rest = "";
+  if (Object.prototype.hasOwnProperty.call(MOVED, rest)) rest = MOVED[rest];
+  location.replace(NEW + rest + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<p>Page not found. The project moved to <a href="https://open-experiments.github.io/open-telco-harness/">open-experiments.github.io/open-telco-harness</a>.</p>
+</body>
+</html>
